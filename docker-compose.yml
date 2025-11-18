@@ -1,0 +1,18 @@
+version: "3.8"
+
+services:
+  livekit:
+    image: livekit/livekit-server
+    ports:
+      - "7880:7880/tcp"
+      - "7881:7881/udp"
+    command:
+      - "--bind=0.0.0.0"
+      - "--port=7880"
+      - "--rtc-port-range-start=7881"
+      - "--rtc-port-range-end=7999"
+      - "--api-key=${LIVEKIT_API_KEY}"
+      - "--api-secret=${LIVEKIT_API_SECRET}"
+    environment:
+      LIVEKIT_API_KEY: ${LIVEKIT_API_KEY}
+      LIVEKIT_API_SECRET: ${LIVEKIT_API_SECRET}
