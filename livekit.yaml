@@ -1,0 +1,6 @@
+port: 7880
+rtc:
+  port_range_start: 7881
+  port_range_end: 7981
+keys:
+  devkey: secret
